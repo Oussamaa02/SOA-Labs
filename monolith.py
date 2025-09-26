@@ -1,3 +1,4 @@
+import os
 from sqlalchemy import Column, Integer, String, Float, create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from PyQt5.QtWidgets import (
@@ -5,8 +6,12 @@ from PyQt5.QtWidgets import (
 )
 import sys
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # Database setup
-DATABASE_URL = "postgresql+psycopg2://oussama:oa2002@localhost:5432/postgres"
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 engine = create_engine(DATABASE_URL, echo=True)
 SessionLocal = sessionmaker(bind=engine)

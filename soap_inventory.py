@@ -1,12 +1,16 @@
+import os
 from spyne import Application, rpc, ServiceBase, Integer, Unicode, Float
 from spyne.protocol.soap import Soap11
 from spyne.server.wsgi import WsgiApplication
 from sqlalchemy import Column, Integer as SAInteger, String, Float as SAFloat, create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from wsgiref.simple_server import make_server
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # --- Database Setup ---
-DATABASE_URL = "postgresql+psycopg2://oussama:oa2002@localhost:5432/postgres"
+DATABASE_URL = os.getenv("DATABASE_URL")
 engine = create_engine(DATABASE_URL, echo=True)
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
